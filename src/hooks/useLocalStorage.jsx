@@ -16,29 +16,17 @@ export const useLocalStorage = ( clave, valorInicial = []) => {
 
     const [valorAlmacenado, setValorAlmacenado] = useState(getValorAlmacenado())
 
-    const guardarValor = (valorNuevo) => {
-
+    const guardarValores = (valores) => {
+        setValorAlmacenado(valores)
         try {
-            const nuevoValorAlmacenado = [...valorAlmacenado, valorNuevo] 
-            setValorAlmacenado(nuevoValorAlmacenado) 
-            window.localStorage.setItem(clave, JSON.stringify(nuevoValorAlmacenado))
+            window.localStorage.setItem(clave, JSON.stringify(valores))
         } catch (error) {
             console.error(`Error al guardar ${clave} del localStorage: ${error}`)
         }
-
     }
 
     const eliminarValor = (id) => {
-        try {
-            const nuevoValorAlmacenado = [...valorAlmacenado]
-            const indice = nuevoValorAlmacenado.findIndex(item => item.id === id) 
-            nuevoValorAlmacenado.splice(indice, 1) 
-            console.log(nuevoValorAlmacenado) 
-            setValorAlmacenado(nuevoValorAlmacenado)
-            window.localStorage.setItem(clave, JSON.stringify(nuevoValorAlmacenado))
-        } catch (error) {
-            console.error(`Error al eliminar ${clave} del localstorage con ${id} del producto ${error}`)
-        }
+        guardarValores(valorAlmacenado.filter(item => item.id !== id))
     }
 
     const limpiarValores = () => {
@@ -47,7 +35,7 @@ export const useLocalStorage = ( clave, valorInicial = []) => {
         setValorAlmacenado(valorInicial)
     }
 
-    return [ guardarValor, eliminarValor, limpiarValores, valorAlmacenado ]
+    return [ guardarValores, eliminarValor, limpiarValores, valorAlmacenado ]
 
 }
 

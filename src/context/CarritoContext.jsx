@@ -6,32 +6,25 @@ const CarritoContext = createContext()
 
 const CarritoProvider = ( { children } ) => {
    
-    const [ agregarAlCarrito, eliminarDelCarrito, limpiarCarrito, carrito ] = useLocalStorage('carrito', [])
+    const [ guardarCarrito, eliminarDelCarrito, limpiarCarrito, carrito ] = useLocalStorage('carrito', [])
 
-
-    function elProductoEstaEnElCarrito(producto) { 
-        console.log('Analizo si el producto esta en el carrito')
-        
-        const nuevoArray = carrito.filter(prod => prod.id === producto.id)
-        return nuevoArray.length
-    }
-
-    function obtenerProductoDeCarrito(producto) {
-        return carrito.find(prod => prod.id === producto.id)
-    }
 
     const agregarProductoAlCarritoContext = (producto) => {
-        console.log('ya estoy en el agregar del contexto', producto)
-       
-        if (!elProductoEstaEnElCarrito(producto)) {
-            producto.cantidad = 1
-            agregarAlCarrito(producto)
-        } else {
-            const productoDeCarrito = obtenerProductoDeCarrito(producto)
-            console.log(productoDeCarrito)
-            productoDeCarrito.cantidad++
-            window.localStorage.setItem('carrito', JSON.stringify(carrito))
-        }
+        const existe = carrito.some(item => item.id === producto.id)
+        guardarCarrito(existe
+            ? carrito.map(item => item.id === producto.id
+                ? { ...item, cantidad: item.cantidad + 1 }
+                : item)
+            : [...carrito, { ...producto, cantidad: 1 }])
+    }
+
+    const restarProductoDelCarritoContext = (id) => {
+        const producto = carrito.find(item => item.id === id)
+        if (!producto) return
+        if (producto.cantidad === 1) return eliminarDelCarrito(id)
+        guardarCarrito(carrito.map(item => item.id === id
+            ? { ...item, cantidad: item.cantidad - 1 }
+            : item))
     }
 
     const eliminarProductoDelCarritoContext = (id) => {
@@ -50,6 +43,7 @@ const CarritoProvider = ( { children } ) => {
     const data = {
         carrito,
         agregarProductoAlCarritoContext,
+        restarProductoDelCarritoContext,
         eliminarProductoDelCarritoContext,
         guardarCarritoContext,
         limpiarCarritoContext

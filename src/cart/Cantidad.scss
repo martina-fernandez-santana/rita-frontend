@@ -1,0 +1,34 @@
+@use "../styles/variables" as v;
+
+.cantidad {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  margin-top: auto;
+  color: v.$primary;
+  background: v.$background;
+  box-shadow: inset 0 0 0 1px currentColor;
+  border-radius: v.$border-radius;
+  cursor: default;
+
+  output {
+    display: grid;
+    place-items: center;
+    font-variant-numeric: tabular-nums;
+    background: v.$secondary;
+    margin-block: 1px;
+  }
+
+  button {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+    font: 400 1.375rem/1 v.$body;
+
+    &:enabled:hover, &:enabled:active {
+      background: v.$primary;
+      color: v.$text-light;
+    }
+  }
+}
+
+.productDetail-info .cantidad { min-height: 48px; }

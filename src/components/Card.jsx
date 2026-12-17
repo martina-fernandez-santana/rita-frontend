@@ -1,18 +1,12 @@
-import { useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Card.scss'
-import CarritoContext from '../context/CarritoContext.jsx';
+import Cantidad from '../cart/Cantidad'
 
 
 const Card = ({ producto }) => {
 
-  const { agregarProductoAlCarritoContext } = useContext(CarritoContext)
   const navigate = useNavigate()
 
-  const handleAgregar = (producto) => {
-    console.log('Agregando el producto al carrito...')
-    agregarProductoAlCarritoContext(producto)
-  }
   const handleVerDetalles = () => {
     navigate(`/producto/${producto.id}`);
   };
@@ -25,15 +19,7 @@ const Card = ({ producto }) => {
       <div className='card__content'>
         <h3 className='card__heading'>{producto.name}</h3>
         <div className='button-card'>
-        <button 
-              className='button-card-carrito' 
-              onClick={(e) => {
-                e.stopPropagation();
-                handleAgregar(producto);
-              }}
-            >
-              Agregar
-            </button> 
+          <Cantidad producto={producto} />
         </div>
         
       </div>

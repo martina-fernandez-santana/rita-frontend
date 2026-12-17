@@ -1,8 +1,13 @@
+import { useContext } from 'react'
+import CarritoContext from '../context/CarritoContext'
 import './Header.scss'
 import Navbar from './Navbar'
 import { Link } from 'react-router-dom';
 
 const Header = () => {
+  const { carrito } = useContext(CarritoContext)
+  const total = carrito.reduce((suma, producto) => suma + producto.cantidad, 0)
+
   return (
     <header className="main-header">
     <input type="checkbox" id="menu" aria-label="Menú" />
@@ -40,6 +45,7 @@ const Header = () => {
           alt="Carrito"
           className="search-bar__carrito-image"
         />
+        {total > 0 && <span className="cart-count">{total}</span>}
        </Link>
       </div>
       <div className="menu-toogle">
