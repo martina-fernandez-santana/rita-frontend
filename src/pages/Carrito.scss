@@ -1,8 +1,10 @@
-.main-carrito{
-    background-color: white;
-    margin: 3rem;
-}
+@use "../styles/variables" as v;
+@use "../styles/mixins" as m;
 
-.carrito-titulo{
-    font-size: 1.5rem;
+.main-carrito {
+  @include m.container;
+  max-width: 68rem;
+  padding-block: v.$section;
+  h1 { margin-bottom: v.$panel; }
+  hr { border: 0; border-top: 1px solid v.$border; }
 }

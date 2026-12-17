@@ -17,13 +17,13 @@ const Card = ({ producto }) => {
     navigate(`/producto/${producto.id}`);
   };
   return (
-    <div className='card'onClick={handleVerDetalles}>
+    <div className='card' onClick={handleVerDetalles}>
     <article className='card__article'>
       <div className='card__image-container'>
         <img src={producto.foto} alt={producto.name} className='card__image' />
       </div>
       <div className='card__content'>
-        <h2 className='card__heading'>{producto.name}</h2>
+        <h3 className='card__heading'>{producto.name}</h3>
         <div className='button-card'>
         <button 
               className='button-card-carrito' 

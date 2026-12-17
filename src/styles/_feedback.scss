@@ -1,0 +1,25 @@
+@use "variables" as v;
+
+#root > p {
+  margin: auto;
+  padding: v.$section v.$gutter;
+  text-align: center;
+  color: v.$text-secondary;
+}
+
+.modal-overlay .modal-content {
+  padding: v.$panel;
+  max-height: 90svh;
+  overflow: auto;
+  border-radius: v.$border-radius;
+  background: v.$background;
+  box-shadow: v.$shadow;
+  h2 { color: v.$danger; }
+  p { margin-block: 1.5rem; }
+  button {
+    background: v.$primary;
+    border-radius: v.$border-radius;
+    width: 100%;
+    &:hover { background: v.$primary-hover; }
+  }
+}

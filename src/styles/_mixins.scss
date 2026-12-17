@@ -1,0 +1,23 @@
+@use "variables" as v;
+
+@mixin container {
+  width: min(100% - 2 * v.$gutter, v.$measure);
+  margin-inline: auto;
+}
+
+@mixin caption {
+  font: 500 .75rem/1.4 v.$body;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+@mixin outline-button {
+  background: transparent;
+  color: v.$primary;
+  border-color: currentColor;
+
+  &:hover:enabled {
+    background: v.$primary;
+    color: v.$text-light;
+  }
+}

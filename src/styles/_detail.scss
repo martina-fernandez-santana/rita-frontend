@@ -1,0 +1,50 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+main.productDetail-main {
+  @include m.container;
+  margin-block: v.$panel v.$section;
+  background: transparent;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+
+  .productDetail-image {
+    grid-area: 1 / 1;
+    padding: 0;
+    background: v.$surface-muted;
+    display: grid;
+    place-items: center;
+    &__product { width: 100%; max-height: 80svh; object-fit: contain; }
+  }
+  .productDetail-info {
+    height: auto;
+    min-width: 0;
+    gap: v.$gap;
+    padding: v.$panel;
+    background: v.$secondary;
+    p { max-width: 55ch; }
+    span { font-size: 1.5rem; }
+    &__button {
+      @include m.caption;
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 48px;
+      margin-top: auto;
+      padding: .875rem;
+      border: 0;
+      border-radius: v.$border-radius;
+      text-align: center;
+      color: v.$text-light;
+      background: v.$button-primary;
+      transition: v.$transition;
+      &:hover { background: v.$primary; }
+      &:focus-visible { outline: 2px solid v.$primary; outline-offset: 3px; }
+    }
+  }
+  @media (max-width: v.$mobile) {
+    grid-template-columns: 100%;
+    gap: 0;
+  }
+}

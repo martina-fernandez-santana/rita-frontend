@@ -14,11 +14,15 @@ const Inicio = () => {
     <main>
     <section className="section-cards">
       <header className="section-cards__header">
-        <h1>Bienvenido!</h1>
-        <p>Cosmetica natural</p>
+        <div className="cover-copy">
+          <p>Rita Cosméticos</p>
+          <h1>Cosmética <em>natural</em></h1>
+        </div>
+        <img src="/img/serum.webp" alt="Sérum con gotero" />
       </header>
 
-      <div className="cards-container" >
+      <h2>Nuestros productos</h2>
+      <div className="cards-container">
      {
       console.log(productos)
      }

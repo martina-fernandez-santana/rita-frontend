@@ -1,0 +1,36 @@
+@use "variables" as v;
+
+#root {
+  .login-main, > form.max-w-sm {
+    width: min(100% - 2 * v.$gutter, 32rem);
+    margin: v.$section auto;
+    background: v.$surface-muted;
+    padding: v.$panel;
+    color: v.$primary;
+  }
+  .login-form, > form.max-w-sm {
+    display: grid;
+    grid-template-columns: 100%;
+    gap: 1rem;
+    h1 { font-size: clamp(2.5rem, 5vw, 4rem); margin-bottom: 1rem; }
+    label { margin-bottom: -.75rem; }
+    .text-red-600 { color: v.$danger; }
+    .text-sm { text-align: center; }
+  }
+  .login-form {
+    width: 100%;
+    padding: 0;
+    margin: 0 0 1rem;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    button {
+      width: 100%;
+      color: v.$text-light;
+      background: v.$button-primary;
+      border: 0;
+      transition: v.$transition;
+      &:hover { background: v.$primary; }
+    }
+  }
+}

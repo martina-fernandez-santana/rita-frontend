@@ -8,19 +8,19 @@ const Contacto = () => {
     <main className="contacto-main">
       <section className="section-contacto">
         <header>
-          <h1 className="subrayado">¿NECESITAS AYUDA?</h1>
+          <h1 className="subrayado">¿Necesitás ayuda?</h1>
         </header>
         
         <div className="content-contacto">
           <section className="section-form">
             <fieldset>
               <div className="contacto-form">
-                <label className="contacto-form_label">Nombre</label>
-                <input type="text" required className="contacto-form__barra" />
-                <label className="contacto-form_label">Apellido</label>
-                <input type="text" required className="contacto-form__barra"/>
-                <label className="contacto-form_label">Provincia</label>
-                <select name="provincia" id="" className="contacto-form__barra">
+                <label htmlFor="contacto-nombre" className="contacto-form_label">Nombre</label>
+                <input type="text" id="contacto-nombre" required className="contacto-form__barra" />
+                <label htmlFor="contacto-apellido" className="contacto-form_label">Apellido</label>
+                <input type="text" id="contacto-apellido" required className="contacto-form__barra"/>
+                <label htmlFor="contacto-provincia" className="contacto-form_label">Provincia</label>
+                <select name="provincia" id="contacto-provincia" className="contacto-form__barra">
                   <option disabled value></option>
                   <option value="Buenos Aires">BUENOS AIRES</option>
                   <option value="CABA">CIUDAD AUTONOMA DE Bs As</option>
@@ -46,12 +46,12 @@ const Contacto = () => {
                   <option value="Tierra del Fuego">TIERRA DEL FUEGO</option>
                   <option value="Tucuman">TUCUMAN</option>
                 </select>
-                <label className="contacto-form_label">Numero de telefono</label>
-                <input type="tel" required className="contacto-form__barra"/>
-                <label className="contacto-form_label">Mail</label>
-                <input type="email" required className="contacto-form__barra"/>
-                <label className="contacto-form_label">¿Por qué necesita comunicarse con nosotros?</label>
-                <textarea name="" id="" className="contacto-form__coment"></textarea>
+                <label htmlFor="contacto-telefono" className="contacto-form_label">Número de teléfono</label>
+                <input type="tel" id="contacto-telefono" required className="contacto-form__barra"/>
+                <label htmlFor="contacto-email" className="contacto-form_label">Mail</label>
+                <input type="email" id="contacto-email" required className="contacto-form__barra"/>
+                <label htmlFor="contacto-mensaje" className="contacto-form_label">¿Por qué necesita comunicarse con nosotros?</label>
+                <textarea name="" id="contacto-mensaje" className="contacto-form__coment"></textarea>
                 <div className="button-contacto">
                   <button className="button-contacto__content">ENVIAR</button>
                 </div>
@@ -61,7 +61,7 @@ const Contacto = () => {
 
           <section className="section-mapa">
           <div className="card-mapa">
-  <iframe
+  <iframe title="Mapa de ubicación"
     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13993.672484972816!2d-58.41734106310998!3d-34.58461401679001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb5e06a3ede69%3A0x316b23131d573f98!2sTienda%20Natura%20Cosm%C3%A9ticos!5e0!3m2!1ses-419!2sar!4v1718247264910!5m2!1ses-419!2sar"
     style={{ border: 0 }}
     allowFullScreen={true}

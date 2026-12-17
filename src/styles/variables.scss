@@ -1,0 +1,38 @@
+// Brand
+$primary: #2E2F1A;
+$primary-hover: #4A4D32;
+$secondary: #DEDEC5;
+
+// Backgrounds
+$background: #F8F8F4;
+$surface: #FFFFFF;
+$surface-muted: #EFEFEB;
+
+// Typography
+$text-primary: #0D0D0D;
+$text-secondary: #656650;
+$text-light: #F8F8F4;
+
+// Borders
+$border: #D6D6C8;
+
+// Buttons
+$button-primary: #0D0D0D;
+$button-hover: #2E2F1A;
+
+// General
+$border-radius: 2px;
+$transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+$danger: #92382b;
+$sage: #969d85;
+$display: "Cormorant Garamond", Georgia, serif;
+$body: "DM Sans", Arial, sans-serif;
+$mobile: 44rem;
+$tablet: 60rem;
+$wide: 76rem;
+$gutter: clamp(1rem, 4vw, 5rem);
+$section: clamp(2.5rem, 6vw, 6rem);
+$panel: clamp(1.25rem, 3vw, 3rem);
+$gap: clamp(1rem, 2vw, 2rem);
+$measure: 96rem;
+$shadow: 0 1rem 4rem rgba($primary, .16);

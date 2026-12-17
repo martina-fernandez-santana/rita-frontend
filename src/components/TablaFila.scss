@@ -1,3 +1,16 @@
-.img-row{
-    width: 50px;
+@use "../styles/variables" as v;
+@use "../styles/mixins" as m;
+
+.tabla-alta {
+  .img-row { width: 5rem; min-width: 4rem; }
+  button {
+    width: 100%;
+    padding-inline: .75rem;
+    & + button {
+      @include m.outline-button;
+      color: v.$danger;
+      margin-top: .5rem;
+      &:enabled:hover { background: v.$danger; }
+    }
+  }
 }

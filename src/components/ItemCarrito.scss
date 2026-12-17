@@ -1,4 +1,10 @@
-.button-item{
-    background-color: white;
-    border: 0px;
+@use "../styles/variables" as v;
+
+.button-item {
+  padding: .5rem;
+  min-width: 44px;
+  background: transparent;
+  color: v.$primary;
+  path { fill: currentColor; }
+  &:enabled:hover { background: v.$surface-muted; color: v.$danger; }
 }

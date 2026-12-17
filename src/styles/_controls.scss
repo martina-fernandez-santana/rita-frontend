@@ -1,0 +1,39 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+button, input, textarea, select { font: inherit; }
+
+button {
+  @include m.caption;
+  cursor: pointer;
+  min-height: 44px;
+  padding: .75rem 1.25rem;
+  color: v.$text-light;
+  background: v.$button-primary;
+  border: 1px solid transparent;
+  border-radius: v.$border-radius;
+  transition: v.$transition;
+
+  &:enabled:hover { background: v.$button-hover; }
+  &:enabled:active { background: v.$primary-hover; }
+  &:disabled { opacity: .55; cursor: not-allowed; }
+}
+
+label { font-size: .875rem; font-weight: 500; }
+input:not([type="checkbox"], [type="search"]), textarea, select {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: .625rem .875rem;
+  color: v.$text-primary;
+  background: v.$surface;
+  border: 1px solid v.$sage;
+  border-radius: v.$border-radius;
+  transition: v.$transition;
+
+  &:hover, &:focus { border-color: v.$primary; }
+  &:disabled { background: v.$surface-muted; }
+  &:user-invalid { border-color: v.$danger; }
+}
+
+input[type="checkbox"] { accent-color: v.$primary; }

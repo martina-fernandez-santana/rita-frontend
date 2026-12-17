@@ -1,67 +1,49 @@
+@use "../styles/variables" as v;
+@use "../styles/mixins" as m;
+
 .nosotros-main {
-  margin: 4rem 18rem 6.5rem;
-  @media (max-width: 768px) {
-    margin: 3rem;
-    
-    
-  }
+  @include m.container;
+  padding-block: v.$panel v.$section;
 }
 
 .section-nosotros_info {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: center;
-}
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem v.$panel;
+  align-content: center;
+  padding-bottom: v.$section;
 
-.subrayado {
-  width: fit-content;
-  color: #004532;
-  font-size: 3rem;
-  margin-bottom: 0.5rem;
+  &::before {
+    content: "";
+    grid-row: 1 / 5;
+    background: url("/img/crema-2.webp") center / cover;
+    min-height: 38vw;
+  }
+  p { max-width: 62ch; }
+  @media (max-width: v.$mobile) {
+    grid-template-columns: 100%;
+    &::before { grid-row: 2; min-height: 65vw; }
+  }
 }
 
 .section-nosotros-cards {
-  display: flex;
-  flex-direction: row;
-  margin: 1rem 0;
-  justify-content: center;
-  gap: 1rem;
-  @media (max-width: 768px) {
-    flex-direction: column;
-  }
-
-  &__mision-vision-valores {
-    border: 2px solid #004532;
-    width: 53rem;
-    padding: 2rem;
-
-    @media (max-width: 768px) {
-      width:100%;
-    }
-  }
-}
-
-.font-size-15 {
-  font-size: 15px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: v.$panel;
+  padding: v.$panel;
+  background: v.$primary;
+  color: v.$text-light;
+  h2 { margin-block: 1rem; color: inherit; }
+  p { font-size: .9375rem; }
+  @media (max-width: v.$tablet) { grid-template-columns: 100%; }
 }
 
 .icon-cards {
-  height: 2rem;
-
-  &__imagen {
-    height: 1.5rem;
-  }
-}
-
-@media screen and (max-width: 576px) {
-  .nosotros-main {
-    margin: 4rem 2rem 6.5rem;
-  }
-  .section-nosotros-cards {
-    flex-direction: column;
-    &__mision-vision-valores {
-      width: 100%;
-    }
-  }
+  display: grid;
+  place-items: center;
+  border: 1px solid v.$sage;
+  border-radius: 50%;
+  width: 4rem;
+  height: 4rem;
+  img { width: 28px; filter: brightness(0) invert(1); }
 }

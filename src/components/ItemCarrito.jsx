@@ -20,7 +20,7 @@ const ItemCarrito = ({producto}) => {
         <td>{producto.cantidad}</td>
         <td>{producto.precio}</td>
         <td>
-            <button className='button-item' onClick={() => handleEliminar(producto.id)}>
+            <button aria-label="Eliminar producto" className='button-item' onClick={() => handleEliminar(producto.id)}>
             <svg 
                 xmlns="http://www.w3.org/2000/svg" 
                 viewBox="0 0 448 512"

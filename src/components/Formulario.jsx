@@ -75,7 +75,7 @@ setProductoAEditar(null)
     
     <form className="forma-alta_content" onSubmit={handleSubmit}>
       <div>
-        <label htmlFor="lbl-nombre">Nombre</label>
+        <label htmlFor="lbl-name">Nombre</label>
           <input 
             type="text" 
             name="name" 
@@ -111,7 +111,7 @@ setProductoAEditar(null)
             onChange={handleChange}/>
       </div>
       <div>
-        <label htmlFor="lbl-categoria">Categoria</label>
+        <label htmlFor="lbl-category">Categoria</label>
           <input 
             type="text" 
             name="category" 
@@ -120,7 +120,7 @@ setProductoAEditar(null)
             onChange={handleChange}/>
       </div>
       <div>
-        <label htmlFor="lbl-detalles">Detalles</label>
+        <label htmlFor="lbl-description">Detalles</label>
           <input 
             type="text" 
             name="description" 

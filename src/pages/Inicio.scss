@@ -1,32 +1,54 @@
+@use "../styles/variables" as v;
+@use "../styles/mixins" as m;
+
 .section-cards {
-  background-color: white;
-  padding: 1rem;
+  @include m.container;
+  padding-block: v.$gap v.$section;
 
   &__header {
-    text-align: center;
-    color: #004532;
-    margin: 3rem;
-    font-size: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: v.$secondary;
+    margin-bottom: v.$section;
+
+    img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1.25;
+      object-fit: cover;
+      object-position: center 62%;
+    }
   }
+  h2 { margin-bottom: v.$panel; }
+}
+
+.cover-copy {
+  align-self: center;
+  padding: v.$panel;
+  text-align: center;
+  color: v.$primary;
+
+  p { @include m.caption; letter-spacing: .22em; margin-bottom: v.$gap; }
+  h1 { font-size: clamp(4rem, 9.4vw, 10rem); line-height: .85; letter-spacing: -.065em; }
+  em { display: block; font-weight: 400; }
 }
 
 .cards-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  justify-content: center;
-  width: 76%;
-  margin: auto;
+  display: grid;
+  gap: v.$panel v.$gap;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  @media (max-width: v.$wide) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: v.$tablet) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@media screen and (max-width: 576px) {
-  .cards-container {
-    width: 100%;
+@media (max-width: v.$mobile) {
+  .section-cards__header {
+    grid-template-columns: 1fr;
+    img { aspect-ratio: 1.45; }
   }
-
-  .section-cards {
-    &__header {
-      margin: 2rem 3rem;
-    }
+  .cover-copy {
+    padding-block: 2rem;
+    h1 { font-size: clamp(3.25rem, 16vw, 6rem); }
   }
 }

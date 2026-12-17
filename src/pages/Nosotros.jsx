@@ -39,7 +39,7 @@ const Nosotros = () => {
               className="icon-cards__imagen"
             />
           </div>
-          <h2>Mision</h2>
+          <h2>Misión</h2>
           <p className="font-size-15">
             Ofrecer asesoramiento y productos de cosmética natural basados en
             la aromaterapia, con una excelente relación calidad-precio.
@@ -57,7 +57,7 @@ const Nosotros = () => {
             />
           </div>
 
-          <h2>Vision</h2>
+          <h2>Visión</h2>
           <p className="font-size-15">
             Convertirnos en referentes de la cosmética basada en plantas a
             nivel nacional. Queremos ser la opción número uno para aquellos

@@ -1,14 +1,13 @@
-table.tabla-alta{
-    border-collapse: collapse;
-    width: 95%;
-    margin: 1rem;
- th, td{
-    border: 1px solid #ddd;
-    padding: 8px;
-    text-align: left;
+@use "../styles/variables" as v;
 
- }
- th{
-    background-color: #f2f2f2;
- }
+.table-scroll { overflow-x: auto; }
+.tabla-alta {
+  width: 100%;
+  min-width: 60rem;
+  border-collapse: collapse;
+  font-size: .875rem;
+  th, td { padding: .875rem; text-align: left; }
+  th { background: v.$primary; color: v.$text-light; font-weight: 500; }
+  td { border-bottom: 1px solid v.$border; max-width: 24rem; }
+  tr:hover { background: v.$surface-muted; }
 }

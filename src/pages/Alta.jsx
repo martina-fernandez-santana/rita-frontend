@@ -19,7 +19,7 @@ const Alta = () => {
       </header>
       <div className="alta-content">
         <Formulario/>
-      <Tabla/>
+      <div className="table-scroll" tabIndex={0} aria-label="Productos"><Tabla/></div>
       </div>
       
     </section>
