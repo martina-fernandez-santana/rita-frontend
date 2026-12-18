@@ -30,9 +30,7 @@ export const useLocalStorage = ( clave, valorInicial = []) => {
     }
 
     const limpiarValores = () => {
-        window.localStorage.clear()
-        window.localStorage.setItem(clave, JSON.stringify(valorInicial))
-        setValorAlmacenado(valorInicial)
+        guardarValores(valorInicial)
     }
 
     return [ guardarValores, eliminarValor, limpiarValores, valorAlmacenado ]

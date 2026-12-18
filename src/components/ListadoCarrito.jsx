@@ -1,55 +1,40 @@
 import { useContext } from 'react'
 import ItemCarrito from './ItemCarrito.jsx'
 import CarritoContext from '../context/CarritoContext'
+import { formatoARS } from '../cart/moneda'
 import './ListadoCarrito.scss'
 
 const ListadoCarrito = () => {
+  const { carrito, totalUnidades, limpiarCarritoContext, guardarCarritoContext } = useContext(CarritoContext)
 
-  const { carrito, limpiarCarritoContext, guardarCarritoContext } = useContext(CarritoContext)
-
-  const handleComprar = () => {
-    console.log('Comprando...')
-    guardarCarritoContext()
+  if (!carrito.length) {
+    return <p className="carrito-vacio">No hay productos en tu carrito.</p>
   }
 
-  const handleLimpiarCarrito = () => {
-    console.log('Vaciando carrito...')
-    limpiarCarritoContext()
-  }
-
-
+  const items = carrito.map(producto => ({
+    producto,
+    subtotal: producto.precio * producto.cantidad,
+  }))
+  const total = formatoARS.format(items.reduce((suma, item) => suma + item.subtotal, 0))
 
   return (
-    <>
- 
-
-        <table className='tabla-carrito'>
-            <tbody>
-                {
-                    carrito.length <= 0 ? (
-                        <tr>
-                            <td colSpan={5} style={{textAlign: 'center'}}>No hay productos</td>
-                        </tr>
-                    ) : (
-                        carrito.map((producto, idx) => (
-                            <ItemCarrito key={idx} producto={producto} />
-                        ))
-                    )
-                }
-            </tbody>
-        </table>
-        <hr />
-        { !carrito.length <= 0 && (
-                <>
-                <div className='button-carrito'>
-                    <button className='button-carrito_acciones' onClick={handleLimpiarCarrito}>Vaciar Carrito</button>
-                    <button className='button-carrito_acciones' onClick={handleComprar}>Comprar</button>
-                </div>
-                    
-                </>
-            )
-        }
-    </>
+    <div className="listado-carrito">
+      <ul aria-label="Productos del carrito">
+        {items.map(({ producto, subtotal }) => (
+          <ItemCarrito key={producto.id} producto={producto} subtotal={subtotal} />
+        ))}
+      </ul>
+      <section className="resumen-carrito">
+        <h2>Resumen de compra</h2>
+        <dl aria-live="polite" aria-atomic="true">
+          <div><dt>Unidades</dt><dd>{totalUnidades}</dd></div>
+          <div><dt>Subtotal</dt><dd>{total}</dd></div>
+          <div><dt>Total</dt><dd>{total}</dd></div>
+        </dl>
+        <button onClick={guardarCarritoContext}>Comprar</button>
+        <button onClick={limpiarCarritoContext}>Vaciar carrito</button>
+      </section>
+    </div>
   )
 }
 

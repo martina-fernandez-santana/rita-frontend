@@ -42,6 +42,7 @@ const CarritoProvider = ( { children } ) => {
 
     const data = {
         carrito,
+        totalUnidades: carrito.reduce((suma, producto) => suma + producto.cantidad, 0),
         agregarProductoAlCarritoContext,
         restarProductoDelCarritoContext,
         eliminarProductoDelCarritoContext,

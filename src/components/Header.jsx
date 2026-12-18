@@ -5,8 +5,7 @@ import Navbar from './Navbar'
 import { Link } from 'react-router-dom';
 
 const Header = () => {
-  const { carrito } = useContext(CarritoContext)
-  const total = carrito.reduce((suma, producto) => suma + producto.cantidad, 0)
+  const { totalUnidades: total } = useContext(CarritoContext)
 
   return (
     <header className="main-header">

@@ -8,3 +8,37 @@
   path { fill: currentColor; }
   &:enabled:hover { background: v.$surface-muted; color: v.$danger; }
 }
+
+.item-carrito {
+  display: grid;
+  grid-template-columns: 6rem 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding-block: v.$gap;
+  border-bottom: 1px solid v.$border;
+
+  img { grid-row: span 2; width: 100%; aspect-ratio: 1; object-fit: contain; }
+  h3 { font-size: 1.625rem; }
+  p { color: v.$text-secondary; font-size: .875rem; }
+  .cantidad { width: 8.5rem; }
+  &__acciones {
+    grid-column: 2 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    flex-wrap: wrap;
+  }
+  &__subtotal {
+    text-align: right;
+    strong { display: block; color: v.$primary; font-size: 1rem; }
+  }
+  .button-item { grid-area: 1 / 3; justify-self: end; }
+
+  @media (max-width: v.$mobile) {
+    grid-template-columns: 4rem 1fr 44px;
+    gap: .75rem;
+    img { grid-row: 1; }
+    &__acciones { grid-column: 1 / -1; }
+  }
+}
