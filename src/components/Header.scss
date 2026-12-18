@@ -1,8 +1,14 @@
 @use "../styles/variables" as v;
 @use "../styles/mixins" as m;
 
+html { scroll-padding-top: 84px; }
+
 .main-header {
-  @include m.container;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: v.$background;
+  padding-inline: max(v.$gutter, (100% - v.$measure) * .5);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -106,7 +112,7 @@
   .search-bar {
     &__logo-container { grid-area: 1 / 2; justify-self: start; }
     &__logo { width: 60px; height: 44px; }
-    &__form-container { width: min(35vw, 14rem); margin: 0; }
+    &__form-container { width: min(35vw, 14rem, 100vw - 14rem); margin: 0; }
     &__carrito-container { grid-column: 4; }
   }
 }
